@@ -1,6 +1,6 @@
-# Muvyo Resource Addons
+# Muvyo资源
 
-在 Muvyo「第三方插件 → 插件仓库」中添加 [Muvyo Resource Addons](https://github.com/balge/muvyo-resource-addons)，然后安装并启用所需插件。两个插件均要求 Muvyo 3.14.0 或更新版本。访问私有仓库时，请在 Muvyo 填写对该仓库具有只读权限的 GitHub 令牌。
+在 Muvyo「第三方插件 → 插件仓库」中添加 [Muvyo资源](https://github.com/balge/muvyo-resource-addons)，然后安装并启用所需插件。仓库公开可读，无需 GitHub Token。两个插件均要求 Muvyo 3.14.0 或更新版本。
 
 | 插件 | ID | 搜索资源 |
 | --- | --- | --- |

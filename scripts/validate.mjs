@@ -118,8 +118,8 @@ function checkRelease(root, compareBuild) {
   directory(root, 'plugins', pluginIds);
   const indexBytes = plainFile(root, 'index.json');
   const index = JSON.parse(indexBytes);
-  requireValue(index.name === 'Muvyo Resource Addons' && Number.isSafeInteger(index.sequence) &&
-    index.sequence >= pluginIds.length && Array.isArray(index.plugins), 'Invalid Muvyo Resource Addons index');
+  requireValue(index.name === 'Muvyo资源' && Number.isSafeInteger(index.sequence) &&
+    index.sequence >= pluginIds.length && Array.isArray(index.plugins), 'Invalid repository index');
   showExact(index.plugins.map(({ id }) => id), pluginIds, 'Wrong index plugin IDs');
   const publicKey = ed25519(index.public_key);
   const detached = strictBase64(plainFile(root, 'index.json.sig').toString('ascii').trim(), 64);

@@ -1,6 +1,6 @@
 {
-  "name": "Muvyo Resource Addons",
-  "sequence": 2,
+  "name": "Muvyo资源",
+  "sequence": 3,
   "plugins": [
     {
       "id": "balge.miniyingshi",
