@@ -19,12 +19,12 @@
  },
  "payload": {
   "plugin_id": "balge.seedhub",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "files": {
    "README.md": "1180d81ab87b7c3a936a8439bb60c51ed5e1d65f4391523f6336fbc170681455",
-   "encrypted.json": "cb3ed6e3dd505edfc844c627b04d7a504d6d5b67be604c6b3fc23037682ee711",
-   "manifest.json": "776d4585cbe2940e9f353c650a7e1288beaff1c99223602dbc003496a677ec2b"
+   "encrypted.json": "6110623fbc6dda57802b9b935129526e0daef4173788e64f0879c92ffc2ac897",
+   "manifest.json": "b935fc564d0be62825b1ffbcb792010cff62b85ab8005dc2287d37bb714c280e"
   }
  },
- "signature": "Z5P0O5iXtNkl+HwvRUCAqmSa7qj/016VO0I5h9KD0xFgKZftXfMxg0UAQ/DMYjlznvGmIakOiRUUhkdh9XH5Dw=="
+ "signature": "1KIMeiNF+rYNqbJuM3aecA40dpINtWFNDFolNV2stI9/qF0nzJyo0mqeToHqxDnZrKDYKGixmXC4VfHGY3jPBg=="
 }

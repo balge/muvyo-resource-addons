@@ -108,7 +108,7 @@ test('SeedHub 使用宿主配置的 FlareSolverr，并拒绝返回的站外页�
       available: true,
       get(url, options) {
         requested.push(url);
-        assert.ok(options.max_timeout >= 5000 && options.max_timeout <= 12000);
+        assert.ok(options.max_timeout >= 5000 && options.max_timeout <= 20_000);
         return { ...html(url.includes('/movies/') ? fixtureDetail : fixtureSearch),
           url: outside ? 'https://example.invalid/' : url };
       },
@@ -121,4 +121,39 @@ test('SeedHub 使用宿主配置的 FlareSolverr，并拒绝返回的站外页�
   ]);
   outside = true;
   assert.throws(() => source.search(query), /页面地址异常/);
+});
+
+test('SeedHub 的验证服务连接失败只尝试一次，错误不暴露服务地址', () => {
+  let calls = 0;
+  const source = loadPlugin('balge.seedhub', {
+    fetch: () => ({ ...html('<title>Just a moment...</title>', 403), headers: { 'cf-mitigated': 'challenge' } }),
+    flaresolverr: {
+      available: true,
+      get() {
+        calls++;
+        throw new Error('Post http://example.invalid:8191/v1: dial tcp: connection refused');
+      },
+    },
+  });
+  assert.throws(() => source.search(query), { message: 'SeedHub：无法连接 FlareSolverr，请检查服务地址和运行状态。' });
+  assert.equal(calls, 1);
+});
+
+test('SeedHub 给验证服务足够的启动时间并单独报告验证超时', () => {
+  let started = false;
+  let requestedTimeout;
+  const source = loadPlugin('balge.seedhub', {
+    remainingMs: () => started ? 4500 : 30_000,
+    fetch: () => ({ ...html('<title>Just a moment...</title>', 403), headers: { 'cf-mitigated': 'challenge' } }),
+    flaresolverr: {
+      available: true,
+      get(_url, options) {
+        started = true;
+        requestedTimeout = options.max_timeout;
+        throw new Error('Challenge solve timeout');
+      },
+    },
+  });
+  assert.throws(() => source.search(query), /访问验证超时/);
+  assert.equal(requestedTimeout, 20_000);
 });
