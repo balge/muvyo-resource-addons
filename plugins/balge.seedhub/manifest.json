@@ -1,0 +1,42 @@
+{
+  "api": 1,
+  "id": "balge.seedhub",
+  "name": "SeedHub",
+  "version": "1.0.0",
+  "author": "balge",
+  "description": "搜索 SeedHub 的磁力和百度网盘分享，按需获取链接。",
+  "min_mv_version": "3.14.0",
+  "entry": "main.js",
+  "permissions": {
+    "domains": [
+      "hubdog.cc",
+      "sidhub.cc",
+      "seedog.cc",
+      "seeduck.cc"
+    ],
+    "flaresolverr": {}
+  },
+  "config": [
+    {
+      "key": "result_limit",
+      "label": "每次获取数量",
+      "type": "number",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "unit": "条",
+      "default": "5"
+    }
+  ],
+  "capabilities": {
+    "search": {
+      "link_types": [
+        "baidupan",
+        "magnet"
+      ],
+      "supports_tmdb": false,
+      "resolve": true,
+      "resolve_cost": "none"
+    }
+  }
+}

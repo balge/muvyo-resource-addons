@@ -437,7 +437,7 @@ test('selection token encoding and decoding reject nested access credentials', (
 });
 
 test('build compiles standalone entries and copies only their manifest and readme', async () => {
-  const ids = ['balge.miniyingshi', 'balge.woniu'];
+  const { build, pluginIds: ids } = await import('../scripts/build.mjs');
   const root = mkdtempSync(join(tmpdir(), 'muvyo-build-'));
   try {
     mkdirSync(join(root, 'src/shared'), { recursive: true });
@@ -451,7 +451,6 @@ test('build compiles standalone entries and copies only their manifest and readm
       writeFileSync(join(path, 'local-test-input.txt'), 'a transient test file');
     }
 
-    const { build } = await import('../scripts/build.mjs');
     build(root);
     for (const id of ids) {
       const dist = join(root, 'dist', id);

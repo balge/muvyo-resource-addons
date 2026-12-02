@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createContext, runInContext } from 'node:vm';
 import test from 'node:test';
-import { build } from '../scripts/build.mjs';
+import { build, pluginIds } from '../scripts/build.mjs';
 
 const ids = new Map([
   ['balge.miniyingshi', '迷你影视'],
@@ -28,7 +28,7 @@ test('builds deterministic standalone entries and reports missing settings using
   writeFileSync(join(output, 'obsolete.js'), 'const obsolete = true;');
 
   build(root);
-  assert.deepEqual(readdirSync(join(root, 'dist')).sort(), [...ids.keys()].sort());
+  assert.deepEqual(readdirSync(join(root, 'dist')).sort(), [...pluginIds].sort());
   const entries = new Map();
   for (const [id, site] of ids) {
     const folder = join(root, 'dist', id);

@@ -7,9 +7,16 @@ import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { Script } from 'node:vm';
 import { pluginIds } from './build.mjs';
 
-const domains = {
-  'balge.miniyingshi': 'www.miniyingshi.com',
-  'balge.woniu': 'www.wn4k.com',
+const profiles = {
+  'balge.miniyingshi': { domains: ['www.miniyingshi.com'], types: ['115', 'magnet'], auth: true, resolve: true },
+  'balge.woniu': { domains: ['www.wn4k.com'], types: ['115', 'magnet'], auth: true, resolve: true },
+  'balge.quanpan': { domains: ['quanpan.xyz'], types: ['115'], resolve: false },
+  'balge.seedhub': {
+    domains: ['hubdog.cc', 'sidhub.cc', 'seedog.cc', 'seeduck.cc'],
+    types: ['baidupan', 'magnet'],
+    flaresolverr: true,
+    resolve: true,
+  },
 };
 const builtFiles = ['README.md', 'main.js', 'manifest.json'];
 const releaseFiles = ['README.md', 'encrypted.json', 'manifest.json', 'signature.json'];
@@ -52,33 +59,40 @@ function manifestFrom(bytes, id) {
   requireValue(manifest.id === id && manifest.api === 1 && /^\d+\.\d+\.\d+$/.test(manifest.version) &&
     manifest.entry === 'main.js' && manifest.author === 'balge' && manifest.name && manifest.description &&
     manifest.min_mv_version === '3.14.0', `${id} has invalid manifest metadata`);
-  requireEqual(manifest.permissions, { domains: [domains[id]] }, `${id} source permissions`);
+  const profile = profiles[id];
+  requireEqual(manifest.permissions, {
+    domains: profile.domains, ...(profile.flaresolverr ? { flaresolverr: {} } : {}),
+  }, `${id} source permissions`);
   requireEqual(manifest.capabilities.search, {
-    link_types: ['115', 'magnet'], supports_tmdb: false, resolve: true, resolve_cost: 'none',
+    link_types: profile.types, supports_tmdb: false, resolve: profile.resolve, resolve_cost: 'none',
   }, `${id} search capabilities`);
   requireValue(Array.isArray(manifest.config), `${id} has invalid settings`);
-  showExact(manifest.config.map(({ key }) => key),
-    ['username', 'password', 'result_limit', 'resource_types', ...(id === 'balge.woniu' ? ['network_mode'] : [])], `${id} settings`);
+  const settings = ['result_limit'];
+  if (profile.auth) settings.push('username', 'password', 'resource_types');
+  if (id === 'balge.woniu') settings.push('network_mode');
+  showExact(manifest.config.map(({ key }) => key), settings, `${id} settings`);
   if (id === 'balge.woniu') {
     requireEqual(manifest.config.find(({ key }) => key === 'network_mode'), {
       key: 'network_mode', label: '连接方式', type: 'select', default: 'direct',
       options: [{ value: 'direct', label: '直连' }, { value: 'proxy', label: '使用系统代理' }],
     }, `${id} network_mode`);
   }
-  for (const [key, type] of [['username', 'text'], ['password', 'secret']]) {
-    const { required, ...setting } = manifest.config.find((field) => field.key === key);
-    requireValue(required === true && setting.type === type && setting.label &&
-      Object.keys(setting).length === 3, `${id} ${key} must be required and have no preset`);
-  }
   requireEqual(manifest.config.find(({ key }) => key === 'result_limit'), {
     key: 'result_limit', label: '每次获取数量', type: 'number',
     min: 1, max: 20, step: 1, unit: '条', default: '5',
   }, `${id} result_limit`);
-  const resourceTypes = manifest.config.find(({ key }) => key === 'resource_types');
-  requireValue(resourceTypes.type === 'select' && resourceTypes.default === 'both',
-    `${id} resource_types default`);
-  showExact(resourceTypes.options.map(({ value }) => value), ['both', '115', 'magnet'],
-    `${id} resource_types options`);
+  if (profile.auth) {
+    for (const [key, type] of [['username', 'text'], ['password', 'secret']]) {
+      const { required, ...setting } = manifest.config.find((field) => field.key === key);
+      requireValue(required === true && setting.type === type && setting.label &&
+        Object.keys(setting).length === 3, `${id} ${key} must be required and have no preset`);
+    }
+    const resourceTypes = manifest.config.find(({ key }) => key === 'resource_types');
+    requireValue(resourceTypes.type === 'select' && resourceTypes.default === 'both',
+      `${id} resource_types default`);
+    showExact(resourceTypes.options.map(({ value }) => value), ['both', '115', 'magnet'],
+      `${id} resource_types options`);
+  }
   return manifest;
 }
 

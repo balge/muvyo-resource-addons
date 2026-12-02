@@ -1,0 +1,37 @@
+{
+  "api": 1,
+  "id": "balge.quanpan",
+  "name": "全盘搜索",
+  "version": "1.0.0",
+  "author": "balge",
+  "description": "按关键词搜索全盘的 115 分享。",
+  "min_mv_version": "3.14.0",
+  "entry": "main.js",
+  "permissions": {
+    "domains": [
+      "quanpan.xyz"
+    ]
+  },
+  "config": [
+    {
+      "key": "result_limit",
+      "label": "每次获取数量",
+      "type": "number",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "unit": "条",
+      "default": "5"
+    }
+  ],
+  "capabilities": {
+    "search": {
+      "link_types": [
+        "115"
+      ],
+      "supports_tmdb": false,
+      "resolve": false,
+      "resolve_cost": "none"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "certificate": {
+  "certificate": {
+   "aud": "mediavault-addon-author",
+   "author": "balge",
+   "author_id": "gh-8251785",
+   "content_key": "hIhcOYb+H33uMVWf1IlM+Uigsb3U5PkG60CG+3UN6ho=",
+   "content_key_version": 1,
+   "expires_at": 1827135612,
+   "installation_key": "2DDljcAU4JoqkAGonDye5iTKpqSwSMb3wOLaD1ZTROQ=",
+   "issued_at": 1795599612,
+   "namespace": "balge",
+   "public_key": "xwolRGTXPqt5vuUqZx9z49wLb6J3I5Xuu2IZgagssOY=",
+   "serial": 26,
+   "version": 1
+  },
+  "signature": "qhn2pzM/nc6NGrMHaPzedl8Sb0GkuFFuigjcL+j3sU0HQ4feuYQ2+jlPlzbUPm2OxNeT6juFBRfhjM27kwizCw=="
+ },
+ "payload": {
+  "plugin_id": "balge.seedhub",
+  "version": "1.0.0",
+  "files": {
+   "README.md": "1180d81ab87b7c3a936a8439bb60c51ed5e1d65f4391523f6336fbc170681455",
+   "encrypted.json": "cb3ed6e3dd505edfc844c627b04d7a504d6d5b67be604c6b3fc23037682ee711",
+   "manifest.json": "776d4585cbe2940e9f353c650a7e1288beaff1c99223602dbc003496a677ec2b"
+  }
+ },
+ "signature": "Z5P0O5iXtNkl+HwvRUCAqmSa7qj/016VO0I5h9KD0xFgKZftXfMxg0UAQ/DMYjlznvGmIakOiRUUhkdh9XH5Dw=="
+}

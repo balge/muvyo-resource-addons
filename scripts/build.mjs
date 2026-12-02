@@ -3,7 +3,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
 
-export const pluginIds = Object.freeze(['balge.miniyingshi', 'balge.woniu']);
+export const pluginIds = Object.freeze(['balge.miniyingshi', 'balge.woniu', 'balge.quanpan', 'balge.seedhub']);
 
 const workspace = fileURLToPath(new URL('..', import.meta.url));
 

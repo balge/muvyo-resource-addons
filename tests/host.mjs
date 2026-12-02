@@ -9,7 +9,7 @@ export function loadRuntime(options = {}) {
 }
 
 export function loadPlugin(pluginId, options = {}) {
-  if (!/^balge\.(miniyingshi|woniu)$/.test(pluginId)) {
+  if (!/^balge\.(miniyingshi|woniu|quanpan|seedhub)$/.test(pluginId)) {
     throw new Error('Unknown test plugin ID');
   }
   const site = readFileSync(new URL(`${pluginId}/main.js`, sourceRoot), 'utf8');
@@ -18,6 +18,7 @@ export function loadPlugin(pluginId, options = {}) {
 
 function loadSources(site, {
   fetch: fetchResponse = () => { throw new Error('Unexpected network request'); },
+  flaresolverr,
   settings = {},
   store = new Map(),
   now = () => Date.now(),
@@ -36,6 +37,7 @@ function loadSources(site, {
     return budget === null ? null : Math.max(0, budget - sleptMs);
   };
   const mv = {
+    flaresolverr,
     log: Object.fromEntries(['info', 'warn', 'error'].map(level => [level, message => logs.push({ level, message })])),
     config,
     storage: {
