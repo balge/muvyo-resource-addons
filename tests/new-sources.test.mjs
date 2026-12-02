@@ -157,3 +157,42 @@ test('SeedHub 给验证服务足够的启动时间并单独报告验证超时', 
   assert.throws(() => source.search(query), /访问验证超时/);
   assert.equal(requestedTimeout, 20_000);
 });
+
+test('SeedHub 允许配置单次验证时限，且受宿主剩余时间约束', () => {
+  for (const [configured, remainingMs, expected] of [
+    ['45', 60_000, 45_000], [45, 30_000, 29_000], [60, null, 60_000], [61, 90_000, 20_000],
+  ]) {
+    const timeouts = [];
+    const source = loadPlugin('balge.seedhub', {
+      settings: { verification_timeout: configured },
+      remainingMs,
+      fetch: () => ({ ...html('<title>Just a moment...</title>', 403), headers: { 'cf-mitigated': 'challenge' } }),
+      flaresolverr: {
+        available: true,
+        get(url, options) {
+          timeouts.push(options.max_timeout);
+          return { ...html('<title>SeedHub</title><div class="content"></div>'), url };
+        },
+      },
+    });
+    assert.deepEqual(plain(source.search(query)), { items: [] });
+    assert.deepEqual(timeouts, [expected]);
+  }
+});
+
+test('SeedHub 依序切换四个搜索镜像，换链仍用找到作品的镜像', () => {
+  const source = loadPlugin('balge.seedhub', {
+    fetch(url) {
+      const address = new URL(url);
+      if (address.hostname !== 'seeduck.cc') return html('unavailable', 503);
+      if (address.pathname.startsWith('/s/')) return html(fixtureSearch);
+      if (address.pathname === '/movies/101/') return html(fixtureDetail);
+      return html('<script>const panLink = "https://pan.baidu.com/s/1fixture?pwd=aB12";</script>');
+    },
+  });
+  const { items } = plain(source.search({ ...query, link_types: ['baidupan'] }));
+  assert.equal(items.length, 1);
+  assert.equal(plain(source.resolve({ token: items[0].resolve_token })).share_code, 'aB12');
+  assert.deepEqual(source.calls.map(call => new URL(call.url).hostname),
+    ['hubdog.cc', 'sidhub.cc', 'seedog.cc', 'seeduck.cc', 'seeduck.cc', 'seeduck.cc']);
+});

@@ -1,6 +1,6 @@
 {
  "name": "Muvyo资源",
- "sequence": 6,
+ "sequence": 7,
  "plugins": [
   {
    "id": "balge.miniyingshi",
@@ -23,7 +23,7 @@
   {
    "id": "balge.seedhub",
    "name": "SeedHub",
-   "version": "1.0.1",
+   "version": "1.0.2",
    "description": "搜索 SeedHub 的磁力和百度网盘分享，按需获取链接。",
    "author": "balge",
    "path": "plugins/balge.seedhub",

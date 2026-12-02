@@ -70,7 +70,16 @@ function manifestFrom(bytes, id) {
   const settings = ['result_limit'];
   if (profile.auth) settings.push('username', 'password', 'resource_types');
   if (id === 'balge.woniu') settings.push('network_mode');
+  if (profile.flaresolverr) settings.push('verification_timeout');
   showExact(manifest.config.map(({ key }) => key), settings, `${id} settings`);
+  if (profile.flaresolverr) {
+    const { help, ...setting } = manifest.config.find(({ key }) => key === 'verification_timeout');
+    requireValue(typeof help === 'string' && help.length > 0, `${id} verification_timeout help`);
+    requireEqual(setting, {
+      key: 'verification_timeout', label: '单次访问验证时限', type: 'number',
+      min: 5, max: 60, step: 1, unit: '秒', default: '20',
+    }, `${id} verification_timeout`);
+  }
   if (id === 'balge.woniu') {
     requireEqual(manifest.config.find(({ key }) => key === 'network_mode'), {
       key: 'network_mode', label: '连接方式', type: 'select', default: 'direct',
